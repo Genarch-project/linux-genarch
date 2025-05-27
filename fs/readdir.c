@@ -239,7 +239,7 @@ static __always_inline bool copy_dirent_name(char *dst, const char *src,
  */
 static int verify_dirent_namelen(int len)
 {
-	if (len <= 0 || len >= PATH_MAX)
+	if (unlikely(len <= 0 || len >= PATH_MAX))
 		return -EIO;
 	return 0;
 }
