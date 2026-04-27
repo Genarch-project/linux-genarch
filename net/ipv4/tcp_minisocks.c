@@ -503,6 +503,7 @@ void tcp_ca_openreq_child(struct sock *sk, const struct dst_entry *dst)
 	u32 ca_key = dst_metric(dst, RTAX_CC_ALGO);
 	bool ca_got_dst = false;
 
+	tcp_set_ecn_low_from_dst(sk, dst);
 	icsk->icsk_ca_initialized = 0;
 
 	if (ca_key != TCP_CA_UNSPEC) {

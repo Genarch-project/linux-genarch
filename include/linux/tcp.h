@@ -236,7 +236,8 @@ struct tcp_sock {
 		is_sack_reneg:1,    /* in recovery from loss with SACK reneg? */
 		is_cwnd_limited:1,/* forward progress limited by snd_cwnd? */
 		recvmsg_inq : 1,/* Indicate # of bytes in queue upon recvmsg */
-		bytes_acked_syn:1;/* bytes_acked includes our SYN */
+		bytes_acked_syn:1,/* bytes_acked includes our SYN */
+		fast_ack_mode:1;/* ack ASAP if >1 rcv_mss received? */
 #ifdef CONFIG_BPF
 	u32	bpf_tcp_ops_flags;
 #define BPF_TCP_OPS_TEST_FLAG(TP, ARG) \
@@ -312,7 +313,8 @@ struct tcp_sock {
  *	0x5?10 << 16 + snd_wnd in net byte order
  */
 	u8	nonagle     : 4,/* Disable Nagle algorithm?             */
-		rate_app_limited:1;  /* rate_{delivered,interval_us} limited? */
+		rate_app_limited:1,  /* rate_{delivered,interval_us} limited? */
+		tlp_orig_data_app_limited:1; /* app-limited before TLP rtx? */
 	u8	received_ce_pending:4, /* Not yet transmit cnt of received_ce */
 		accecn_opt_sent_w_dsack:1,/* Sent ACCECN opt in previous ACK w/ D-SACK */
 		unused2:3;
