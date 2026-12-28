@@ -61,7 +61,7 @@ int x86_acpi_suspend_lowlevel(void)
 {
 	struct wakeup_header *header =
 		(struct wakeup_header *) __va(real_mode_header->wakeup_header);
-	struct msr val;
+	struct msr val, tsc;
 
 	if (header->signature != WAKEUP_HEADER_SIGNATURE) {
 		printk(KERN_ERR "wakeup header does not match\n");
@@ -101,11 +101,12 @@ int x86_acpi_suspend_lowlevel(void)
 
 	if ((boot_cpu_has(X86_FEATURE_TSC_ADJUST) ||
 	     tsc_allow_direct_sync) &&
-	    !rdmsr_safe(MSR_IA32_TSC,
-	                &header->pmode_tsc_low,
-	                &header->pmode_tsc_high))
+	    !rdmsrq_safe(MSR_IA32_TSC, &tsc.q)) {
+		header->pmode_tsc_low = tsc.l;
+		header->pmode_tsc_high = tsc.h;
 		header->pmode_behavior |=
 			(1 << WAKEUP_BEHAVIOR_RESTORE_TSC);
+	}
 	header->pmode_misc_en_low = val.l;
 	header->pmode_misc_en_high = val.h;
 	header->realmode_flags = acpi_realmode_flags;

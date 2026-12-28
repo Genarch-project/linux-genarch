@@ -69,7 +69,7 @@ extern bool nap_oot_tick_stopped(void);
 extern bool nap_oot_got_tick(void);
 extern ktime_t nap_oot_next_event(void);
 #define nap_sleep_length		nap_oot_sleep_length
-#define nap_latency_req			nap_oot_latency_req
+#define nap_latency_req(dev)		nap_oot_latency_req((dev)->cpu)
 #define nap_register_governor		nap_oot_register_governor
 #define nap_tick_stopped		nap_oot_tick_stopped
 #define nap_got_tick			nap_oot_got_tick
@@ -77,7 +77,7 @@ extern ktime_t nap_oot_next_event(void);
 #else
 #include "../gov.h"
 #define nap_sleep_length		tick_nohz_get_sleep_length
-#define nap_latency_req			cpuidle_governor_latency_req
+#define nap_latency_req(dev)		((dev)->latency_req)
 #define nap_register_governor		cpuidle_register_governor
 #define nap_tick_stopped		tick_nohz_tick_stopped
 #define nap_got_tick			tick_nohz_idle_got_tick
@@ -559,7 +559,7 @@ static int nap_select(struct cpuidle_driver *drv, struct cpuidle_device *dev,
 	if (!cont)
 		nap_drop(d);
 	d->cont = false;
-	lat = nap_latency_req(dev->cpu);
+	lat = nap_latency_req(dev);
 	d->active = true;
 
 	/*
