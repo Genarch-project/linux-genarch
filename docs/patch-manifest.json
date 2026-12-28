@@ -1,0 +1,1592 @@
+{
+  "version": 1,
+  "genarch_base": "a79543c10b2022bbe6bc557a4c2f945f3b959e9e",
+  "linux": "a79543c10b2022bbe6bc557a4c2f945f3b959e9e",
+  "cachyos": {
+    "tag": "cachyos-7.4.0-5",
+    "revision": "a91cac057a7b6593b1bc9766df1c0e5426d2819a",
+    "branches": {
+      "amd-pstate": {
+        "revision": "3138418ac1441b3ca7db32d8b7cbdbb4e4045d05",
+        "release_relationship": "ancestor"
+      },
+      "base": {
+        "revision": "a91cac057a7b6593b1bc9766df1c0e5426d2819a",
+        "release_relationship": "release-tip"
+      },
+      "bbr3": {
+        "revision": "52d4c20f28047c077b17ab2288a8b07da1ac477c",
+        "release_relationship": "ancestor"
+      },
+      "cachy": {
+        "revision": "ed031e7c9cc7e0aa00550f68375d9acfbd9fe068",
+        "release_relationship": "diverged (+68/-705)"
+      },
+      "cachy-dev": {
+        "revision": "d4121be9363908641df71794bdfebb23ac19426b",
+        "release_relationship": "ancestor"
+      },
+      "fixes": {
+        "revision": "5aa5a599e51e7f6006aaa499bbabebb10fc86900",
+        "release_relationship": "ancestor"
+      },
+      "mglru-fg": {
+        "revision": "b4cab1674154ed46b84dfbdae080a8c18f85a6fd",
+        "release_relationship": "ancestor"
+      },
+      "sched": {
+        "revision": "dd003d18511ba7d4c4530f397bed3fa5d6b835be",
+        "release_relationship": "ancestor"
+      },
+      "snd-codecs": {
+        "revision": "620ad87d81ec98d648e16f785e3c788ef173b362",
+        "release_relationship": "ancestor"
+      },
+      "t2": {
+        "revision": "0d8c06e806f9eedf56ef9a56ff0d03adb6e467e6",
+        "release_relationship": "ancestor"
+      },
+      "vesa-dsc-bpp": {
+        "revision": "32959ecc3c016a5bac19d464f15965a16e254dca",
+        "release_relationship": "ancestor"
+      },
+      "zram": {
+        "revision": "0fb9866775a94ffe7944428d3c55e35e4d75ea02",
+        "release_relationship": "ancestor"
+      },
+      "zswap": {
+        "revision": "be747de8761e832535fbe90c5be63e823fb46387",
+        "release_relationship": "ancestor"
+      }
+    }
+  },
+  "patches": [
+    {
+      "id": "x86-cpu-amd-don-t-clear-rdseed32-bit-on-znver5",
+      "title": "x86/cpu/amd: Don't clear RDSEED32 bit on znver5",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "efc5ee89f3a9bd613d4ff8831a0ff7a969286524"
+      },
+      "local_revision": "9ad5c321ca6cab2a554e7007df527ad1e3c33658",
+      "check": {
+        "path": "arch/x86/kernel/cpu/amd.c",
+        "contains": "if (!x86_match_min_microcode_rev(zen5_rdseed_microcode))"
+      }
+    },
+    {
+      "id": "add-bt-support-for-prime-b650m-a-ax6-ii-motherboard",
+      "title": "Add BT support for PRIME B650M-A AX6 II motherboard",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "483be23f5a7f33585f38147701ce1198e450da0d"
+      },
+      "local_revision": "ad1d376697a9ae574c99b1fc093b82292b7d86f3",
+      "check": {
+        "path": "drivers/bluetooth/btusb_main.c",
+        "contains": "{ USB_DEVICE(0x0489, 0xe112), .driver_info = BTUSB_REALTEK |"
+      }
+    },
+    {
+      "id": "bluetooth-btusb-add-vid-pid-13d3-3625",
+      "title": "bluetooth: btusb: Add VID/PID 13d3:3625",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "7e1deb8b45d9cf0fdd49ec8fd0046671ed25190f"
+      },
+      "local_revision": "d575314db3b813838358010e9334605f29942033",
+      "check": {
+        "path": "drivers/bluetooth/btusb_main.c",
+        "contains": "{ USB_DEVICE(0x13d3, 0x3625), .driver_info = BTUSB_MEDIATEK |"
+      }
+    },
+    {
+      "id": "sched-fair-do-not-scan-twice-in-detach-tasks",
+      "title": "sched/fair: do not scan twice in detach_tasks()",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "1b619e625f9e81669e7b78752301ab03b4d146e2"
+      },
+      "local_revision": "d7c0eae4017cf54b25bdad37c960f24228299a6b",
+      "check": {
+        "path": "kernel/sched/fair.c",
+        "contains": "if (!env.loop_max)"
+      }
+    },
+    {
+      "id": "tcp-bbr3-add-bbrv3-congestion-control",
+      "title": "tcp/bbr3: add BBRv3 congestion control",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "0bb7e33c343ef876f1ae7f903100637f6c908790"
+      },
+      "local_revision": "70cccae32c08bebe39ce6d7ebce1fec18971bd35",
+      "check": {
+        "path": "include/linux/tcp.h",
+        "contains": "bytes_acked_syn:1,/* bytes_acked includes our SYN */"
+      },
+      "conflict_resolution": "include/linux/tcp.h: kept both upstream bytes_acked_syn:1 and bbr3 fast_ack_mode:1 in u8 bitfield (7/8 bits used)"
+    },
+    {
+      "id": "sched-core-make-finish-task-switch-and-its-subfunctions-always-inline",
+      "title": "sched/core: Make finish_task_switch() and its subfunctions always inline",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "3be2451b9cec051de86fd34a22cd899e2c36095b"
+      },
+      "local_revision": "5799ff7a1c4ca077bc8c12293f5620fa20e92e1d",
+      "check": {
+        "path": "arch/arm/include/asm/mmu_context.h",
+        "contains": "static __always_inline void finish_arch_post_lock_switch(void)"
+      }
+    },
+    {
+      "id": "bbr-fix-bbr-name-to-bbr3",
+      "title": "bbr: Fix bbr name to bbr3",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "52d4c20f28047c077b17ab2288a8b07da1ac477c"
+      },
+      "local_revision": "845461afea89d42cc31176e319f2ad9846df0014",
+      "check": {
+        "path": "net/ipv4/Kconfig",
+        "contains": "config DEFAULT_BBR3"
+      }
+    },
+    {
+      "id": "usb-core-sanitize-string-descriptors-against-c0-control-characters",
+      "title": "USB: core: sanitize string descriptors against C0 control characters",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "1b0f47ed1cb793f07fa9f94645f881b3f0242b3d"
+      },
+      "local_revision": "6023433b2e4d6b66358081fa84c7a5c5e81c3411",
+      "check": {
+        "path": "drivers/usb/core/message.c",
+        "contains": "for (i = 0; i < err; i++) {"
+      }
+    },
+    {
+      "id": "revert-drm-gud-validate-tv-mode-names-before-creating-enum-property",
+      "title": "Revert \"drm/gud: validate TV mode names before creating enum property\"",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "303a243dbd6e9039c34d1f0d28b1d348b341954f"
+      },
+      "local_revision": "771ce9df01d95e20a8d38b794b7e85ecb3a8494e",
+      "check": {
+        "path": "drivers/gpu/drm/gud/gud_connector.c",
+        "contains": "mode[GUD_CONNECTOR_TV_MODE_NAME_LEN - 1] = '\\0';"
+      }
+    },
+    {
+      "id": "hid-playstation-ignore-dualsense-bluetooth-audio-reports-as-input",
+      "title": "HID: playstation: Ignore DualSense Bluetooth audio reports as input",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "83872cdd2342e1f29ba5fe726c6a218a75c22b68"
+      },
+      "local_revision": "7a9fd9c14cc878051803212117733e8250714bbe",
+      "check": {
+        "path": "drivers/hid/hid-playstation.c",
+        "contains": "if (FIELD_GET(DS_INPUT_REPORT_BT_TYPE, data[1]) =="
+      }
+    },
+    {
+      "id": "media-i2c-max96717-fix-field-prep-value-overflow-in-pin-config",
+      "title": "media: i2c: max96717: fix field_prep() value overflow in pin config",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "75980910e90ce86afbfa419128c4b7d1becd29dd"
+      },
+      "local_revision": "ecedc6418477059a6f69bcca7968a39125b0a7de",
+      "check": {
+        "path": "drivers/media/i2c/maxim-serdes/max96717.c",
+        "contains": "val = field_prep(mask, arg ? en_val : !en_val);"
+      }
+    },
+    {
+      "id": "drm-edid-rename-vesa-block-parsing-functions-to-more-generic-name",
+      "title": "drm/edid: rename VESA block parsing functions to more generic name",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "71c6d5866488eadf768c6f6ad718d6866b9e35f5"
+      },
+      "local_revision": "724b83879de3de012bbf25462dc5e19103c76f6c",
+      "check": {
+        "path": "drivers/gpu/drm/drm_edid.c",
+        "contains": "static void drm_parse_vesa_specific_block(struct drm_connector *connector,"
+      }
+    },
+    {
+      "id": "drm-edid-prepare-for-vesa-vendor-specific-data-block-extension",
+      "title": "drm/edid: prepare for VESA vendor-specific data block extension",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "eeb526cf53f1d9725b5c4898269d05c16f8eadbd"
+      },
+      "local_revision": "d42486baaaebb3ef5a22f145c3252d720e36bfa1",
+      "check": {
+        "path": "drivers/gpu/drm/drm_edid.c",
+        "contains": "if (block->num_bytes < 5) {"
+      }
+    },
+    {
+      "id": "drm-edid-mso-should-only-be-used-for-non-edp-displays",
+      "title": "drm/edid: MSO should only be used for non-eDP displays",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "aae51aa5f0925e6960159ee0a1ffe9b01ea901f0"
+      },
+      "local_revision": "f82b7e0283b3f22f8a451812d54c4243b121f8a0",
+      "check": {
+        "path": "drivers/gpu/drm/drm_edid.c",
+        "contains": "int dp_type;"
+      }
+    },
+    {
+      "id": "drm-edid-parse-dsc-dpp-passthru-support-flag-for-mode-vii-timings",
+      "title": "drm/edid: parse DSC DPP passthru support flag for mode VII timings",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "ce5310bd8a3cff81a6b17ed1ae917acd289fe98c"
+      },
+      "local_revision": "6e8314e7e5daca673aac3ad3baa2974fc4755d38",
+      "check": {
+        "path": "drivers/gpu/drm/drm_edid.c",
+        "contains": "const struct displayid_block *block,"
+      }
+    },
+    {
+      "id": "drm-edid-for-consistency-use-mask-everywhere-for-block-rev-parsing",
+      "title": "drm/edid: for consistency, use mask everywhere for block rev parsing",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "f0c17d781cce1286ef9d5f60ded5277eb7a26f26"
+      },
+      "local_revision": "21b37d74b5409d802fe361a456fd564a04e0f94a",
+      "check": {
+        "path": "drivers/gpu/drm/drm_edid.c",
+        "contains": "int timing_size = 6 +"
+      }
+    },
+    {
+      "id": "drm-edid-parse-drm-vesa-dsc-bpp-target",
+      "title": "drm/edid: parse DRM VESA dsc bpp target",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "68cb559b589746126c5797dae6c4afcc1c2cc55c"
+      },
+      "local_revision": "ecf03da2bf5bc0df1ba4f8eba0e8468d8032a973",
+      "check": {
+        "path": "drivers/gpu/drm/drm_displayid_internal.h",
+        "contains": "u8 dsc_bpp_int;"
+      }
+    },
+    {
+      "id": "drm-amd-use-fixed-dsc-bits-per-pixel-from-edid",
+      "title": "drm/amd: use fixed dsc bits-per-pixel from edid",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "0e1bbe633afc6a58f36d1ebb8f1e0aee8ef22730"
+      },
+      "local_revision": "6a6c8227fa38e1e4bc7a7354ebeaf3a31506e3db",
+      "check": {
+        "path": "drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c",
+        "contains": "if (mode_in->dsc_passthrough_timings_support && info->dp_dsc_bpp_x16 != 0) {"
+      },
+      "conflict_resolution": "drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c: kept both dsc_passthru_mode/native_mode_found and upstream unadvertised_mode"
+    },
+    {
+      "id": "drm-amdgpu-dsc-fix-max-qp-limits-to-match-vesa-dsc-1-1-spec",
+      "title": "drm/amdgpu: dsc: Fix max_qp limits to match VESA DSC 1.1 spec",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "32959ecc3c016a5bac19d464f15965a16e254dca"
+      },
+      "local_revision": "89e8bba87dd08b8d4f8bd58ed13f215f210eaa24",
+      "check": {
+        "path": "drivers/gpu/drm/amd/display/dc/dml/dsc/qp_tables.h",
+        "contains": "{   8, { 4, 4, 5, 6, 7, 7, 7, 8, 9, 10, 11, 12, 13, 13, 15} },"
+      }
+    },
+    {
+      "id": "mm-mglru-skip-lru-gen-age-node-during-boosted-reclaim",
+      "title": "mm/mglru: skip lru_gen_age_node() during boosted reclaim",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "7a623259501a26a85e84b425918c16eff485009b"
+      },
+      "local_revision": "49d5a4f987efdc19db4376261601463d895a908c",
+      "check": {
+        "path": "mm/vmscan.c",
+        "contains": "if (!sc->may_writepage || !sc->may_unmap)"
+      }
+    },
+    {
+      "id": "mm-mglru-cap-priority-in-lruvec-is-reclaimable",
+      "title": "mm/mglru: cap priority in lruvec_is_reclaimable()",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "38bc3863359f6bd6f3cd2a5a5e9d707e99a5d043"
+      },
+      "local_revision": "d861af788693c2c1d8778d37e587a090aa6808f4",
+      "check": {
+        "path": "mm/vmscan.c",
+        "contains": "int max_zone, int priority)"
+      },
+      "conflict_resolution": "mm/vmscan.c: kept upstream 7.5 max_zone parameter and removed mem_cgroup_online check while adding priority parameter to lruvec_is_sizable()"
+    },
+    {
+      "id": "cpufreq-amd-pstate-finalize-prefcore-before-registration",
+      "title": "cpufreq: amd-pstate: Finalize prefcore before registration",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "994181fb484f34f4736da209071e6bc104817877"
+      },
+      "local_revision": "284ec4dc8a7922b6c4296334e8918ac633bf8277",
+      "check": {
+        "path": "drivers/cpufreq/amd-pstate.c",
+        "contains": "IS_ENABLED(CONFIG_AMD_HFI))"
+      }
+    },
+    {
+      "id": "cpufreq-amd-pstate-set-asymmetric-cpu-capacity-on-hybrid-platforms",
+      "title": "cpufreq: amd-pstate: Set asymmetric CPU capacity on hybrid platforms",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "77bed69820aeb087a839b2ce9cba4a306f64325e"
+      },
+      "local_revision": "1e1e9d8c3b0c3949e74a3e8ce6e97d5236a40e0f",
+      "check": {
+        "path": "Documentation/admin-guide/kernel-parameters.txt",
+        "contains": "amd_cas=\t[X86,EARLY]"
+      }
+    },
+    {
+      "id": "platform-x86-amd-hfi-stand-down-when-amd-pstate-cas-is-active",
+      "title": "platform/x86/amd: hfi: Stand down when amd-pstate CAS is active",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "3138418ac1441b3ca7db32d8b7cbdbb4e4045d05"
+      },
+      "local_revision": "c4a5f588848f3752acb1decd1989207ae6dbd423",
+      "check": {
+        "path": "drivers/platform/x86/amd/hfi/hfi.c",
+        "contains": "if (amd_pstate_cas_active()) {"
+      }
+    },
+    {
+      "id": "wifi-mt76-mt7925-let-the-firmware-handle-tx-block-ack",
+      "title": "wifi: mt76: mt7925: let the firmware handle TX block ack",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "2e25588113020bf12b6b5ac03ee8b9212367b698"
+      },
+      "local_revision": "3b04b7d3a1f64ac2ae21885cadfb85a4aadf62dd",
+      "check": {
+        "path": "drivers/net/wireless/mediatek/mt76/mt76_connac_mcu.h",
+        "contains": "MCU_UNI_EVENT_BA_OFFLOAD = 0x2c,"
+      },
+      "conflict_resolution": "drivers/net/wireless/mediatek/mt76/mt76_connac_mcu.h: kept both MCU_UNI_EVENT_BSS_IS_ABSENCE (0x29) and MCU_UNI_EVENT_BA_OFFLOAD (0x2c)"
+    },
+    {
+      "id": "wifi-mt76-mt7925-reorder-rx-frames-for-firmware-block-ack-sessions",
+      "title": "wifi: mt76: mt7925: reorder RX frames for firmware block ack sessions",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "3405b689caba7c00bfe4b9b19ae437c731f38cb0"
+      },
+      "local_revision": "404f79b72ff03c6c3831f37acfe1f859a57a4fab",
+      "check": {
+        "path": "drivers/net/wireless/mediatek/mt76/mt7925/init.c",
+        "contains": "INIT_WORK(&dev->ba_offload_work, mt7925_ba_offload_work);"
+      },
+      "conflict_resolution": "drivers/net/wireless/mediatek/mt76/mt7925/pci.c: kept both mt792x_reset_vif_work_cancel(dev) and ba_offload_work/events cleanup"
+    },
+    {
+      "id": "kbuild-implement-and-use-depcheck-to-check-dependency-timestamps",
+      "title": "kbuild: implement and use depcheck to check dependency timestamps",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "a62ffcc865d96e38042e59dd6a5a57443a8a15eb"
+      },
+      "local_revision": "00b4788f7e47a25d82918c284cf3fcdb759ca1b6",
+      "check": {
+        "path": "Makefile",
+        "contains": "-o -name '.depcheck.mk*' \\"
+      }
+    },
+    {
+      "id": "rust-make-exports-o-depend-on-the-headers-generated-for-it",
+      "title": "rust: make exports.o depend on the headers generated for it",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "d3662bacd0330798a8871a2b8099d8d7f6be8733"
+      },
+      "local_revision": "f6c79ccf1420c183012a093ef4d5488d48aab87c",
+      "check": {
+        "path": "rust/Makefile",
+        "contains": "$(obj)/exports.o: $(obj)/exports_core_generated.h \\"
+      }
+    },
+    {
+      "id": "kbuild-build-rust-crates-in-parallel-with-the-rest-of-the-build",
+      "title": "kbuild: build rust crates in parallel with the rest of the build",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "f33dd0e969ed7ce199cf697d29e53b82a5ebc215"
+      },
+      "local_revision": "138e950678d492a62d9431d2a181d39b1c260311",
+      "check": {
+        "path": "Kbuild",
+        "contains": "ifdef CONFIG_RUST"
+      }
+    },
+    {
+      "id": "kbuild-update-build-speedup-series-to-v8",
+      "title": "kbuild: update build speedup series to v8",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "3d0412e9618304d5565952ac2f08f17983c339fd"
+      },
+      "local_revision": "7c97f83c0f1fc1d971ea78bf92cf2561e391939e",
+      "check": {
+        "path": "scripts/Makefile.modfinal",
+        "contains": "$(modfinal-chunks): chunk-%: .module-common.o"
+      }
+    },
+    {
+      "id": "x86-cpu-work-around-missing-prefetch-on-old-clangs",
+      "title": "x86/cpu: Work around missing prefetch on old clangs",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "8fa21eeee283065fb22cbff16200220c725c1f4c"
+      },
+      "local_revision": "c5b2e2d5e4cdf388854183efc1aefa311a85b65a",
+      "check": {
+        "path": "arch/x86/include/asm/processor.h",
+        "contains": "static inline void prefetch(const void *x)"
+      }
+    },
+    {
+      "id": "acpi-pnp-leave-msft0101-tpms-to-platform-drivers",
+      "title": "ACPI: PNP: Leave MSFT0101 TPMs to platform drivers",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "7a358c74f08fd622a00022468f33f088dc7564d7"
+      },
+      "local_revision": "caa9fccd07230aca8b7aa87db969cd7560173eb3",
+      "check": {
+        "path": "drivers/acpi/acpi_pnp.c",
+        "contains": "return !acpi_dev_hid_match(adev, \"MSFT0101\");"
+      }
+    },
+    {
+      "id": "nvme-pci-add-nvme-quirk-dmapool-align-512-for-kingston-nv3",
+      "title": "nvme-pci: add NVME_QUIRK_DMAPOOL_ALIGN_512 for Kingston NV3",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "965f29e824b9e9868e379c959d68685f39010b33"
+      },
+      "local_revision": "a2ac93306ddd6ae85dda5c1c5c729cc75d02b435",
+      "check": {
+        "path": "drivers/nvme/host/pci.c",
+        "contains": "{ PCI_DEVICE(0x2646, 0x5028),   /* Kingston NV3 */"
+      }
+    },
+    {
+      "id": "r8169-flush-the-isr-clear-before-scheduling-napi-on-msi-x",
+      "title": "r8169: flush the ISR clear before scheduling NAPI on MSI-X",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "9fb0c380e0b6bbd204dc07e5b1d7904419f616b5"
+      },
+      "local_revision": "fb8754c9ed6221e7d849c6441779b274e8c2056a",
+      "check": {
+        "path": "drivers/net/ethernet/realtek/r8169_main.c",
+        "contains": "rtl_pci_commit(tp);"
+      }
+    },
+    {
+      "id": "iommu-amd-mark-v2-page-tables-incoherent-on-renoir",
+      "title": "iommu/amd: Mark v2 page tables incoherent on Renoir",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "f8a57fa014caa8678a1c9375b485ecb1a4b81e78"
+      },
+      "local_revision": "93090b3ea342bc28ee2b7436176dfe6a8a10d63e",
+      "check": {
+        "path": "drivers/iommu/amd/iommu.c",
+        "contains": "return (boot_cpu_data.x86 == 0x17 && boot_cpu_data.x86_model == 0x60) ||"
+      }
+    },
+    {
+      "id": "add-sysctl-to-allow-disabling-unprivileged-clone-newuser",
+      "title": "add sysctl to allow disabling unprivileged CLONE_NEWUSER",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "f5c10fca0904e366a17ecd5078e7752b689be500"
+      },
+      "local_revision": "5bca6c3a3cb098035401de8d095f2965021ae0a2",
+      "check": {
+        "path": "kernel/fork.c",
+        "contains": "static int unprivileged_userns_clone = 1;"
+      }
+    },
+    {
+      "id": "kconfig-add-config-cachy",
+      "title": "Kconfig: Add CONFIG_CACHY",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "a7b60e54bdf34ceab31f880d0e317f097004791e"
+      },
+      "local_revision": "069e1695f48f56c32cf733148cc471017cec59cd",
+      "check": {
+        "path": "init/Kconfig",
+        "contains": "config CACHY"
+      }
+    },
+    {
+      "id": "kconfig-hz-add-additional-timer-frequency-options",
+      "title": "Kconfig.hz: Add additional timer frequency options",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "bb4c26d57a40555395a6291715c328a33fd19e0a"
+      },
+      "local_revision": "911330933cbb222854e176b4cfd32323002cea6d",
+      "check": {
+        "path": "kernel/Kconfig.hz",
+        "contains": "config HZ_500"
+      }
+    },
+    {
+      "id": "mm-increase-vm-readahead-pages-to-256k",
+      "title": "mm: Increase VM_READAHEAD_PAGES to 256K",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "00865441f33ae341e1f2e84848db25bdee5fcc43"
+      },
+      "local_revision": "4258ef7719bfb0c0fdddb43385978a84bf0d16f6",
+      "check": {
+        "path": "include/linux/pagemap.h",
+        "contains": "#define VM_READAHEAD_PAGES\t(SZ_256K / PAGE_SIZE)"
+      }
+    },
+    {
+      "id": "cachy-mm-vmscan-increase-vm-swappiness-to-100",
+      "title": "CACHY: mm/vmscan: Increase vm_swappiness to 100",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "5e765f38d7dbbf95b3b74a36ef9249a50fa1a929"
+      },
+      "local_revision": "58516ea6f7d82b5219bf9890ebb69faabbfe2b59",
+      "check": {
+        "path": "mm/vmscan.c",
+        "contains": "int vm_swappiness = 100;"
+      }
+    },
+    {
+      "id": "cachy-sched-fair-tweak-eevdf-for-interactivity",
+      "title": "CACHY: sched/fair: Tweak EEVDF for interactivity",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "80e27de9e1d15c2bc4a65bf6d2b48b32a0de38ed"
+      },
+      "local_revision": "26919d9892adaa937a352f5d7301e4839b7ddeb4",
+      "check": {
+        "path": "kernel/sched/fair.c",
+        "contains": "unsigned int sysctl_sched_base_slice\t\t\t= 400000ULL;"
+      }
+    },
+    {
+      "id": "kconfig-restore-config-optimize-for-performance-o3",
+      "title": "Kconfig: Restore CONFIG_OPTIMIZE_FOR_PERFORMANCE_O3",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "fc5f41f538d850263f6647752e1d95539f0a0eb4"
+      },
+      "local_revision": "88e955e605fc2c27a054d5052cdd0d47bd4fcf05",
+      "check": {
+        "path": "Makefile",
+        "contains": "else ifdef CONFIG_CC_OPTIMIZE_FOR_PERFORMANCE_O3"
+      }
+    },
+    {
+      "id": "drivers-pci-add-acs-override-support",
+      "title": "drivers/pci: Add ACS override support",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "637fa7fc255210a46407d616bcc8eb45cc93b8db"
+      },
+      "local_revision": "f942220030810b328fd3b98d443ad37733946f04",
+      "check": {
+        "path": "Documentation/admin-guide/kernel-parameters.txt",
+        "contains": "pcie_acs_override ="
+      }
+    },
+    {
+      "id": "fixup-drivers-pci-add-acs-override-support",
+      "title": "fixup! drivers/pci: Add ACS override support",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "a7335efe91dfc78d9711e818fc109ad3faa46496"
+      },
+      "local_revision": "1c7d4babff000412423899c1ad75e15c76dd3250",
+      "check": {
+        "path": "Documentation/admin-guide/kernel-parameters.txt",
+        "contains": "Only available with CONFIG_PCI_ACS_OVERRIDE=y."
+      }
+    },
+    {
+      "id": "input-evdev-use-call-rcu-when-detaching-client",
+      "title": "Input: evdev - use call_rcu when detaching client",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "4637871556b6e174782dd190e4570107965e0bde"
+      },
+      "local_revision": "d204aab330610cd04040642ab7230bf82d872fc4",
+      "check": {
+        "path": "drivers/input/evdev.c",
+        "contains": "struct rcu_head rcu;"
+      }
+    },
+    {
+      "id": "cachy-enable-background-reclaim-of-hugepages",
+      "title": "CACHY: Enable background reclaim of hugepages",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "faa2731c5bd4e0efa31406f53aae157ead1485a4"
+      },
+      "local_revision": "b549b5dfc42c70494ef20bd4499435b2b892e1ee",
+      "check": {
+        "path": "mm/huge_memory.c",
+        "contains": "(1<<TRANSPARENT_HUGEPAGE_DEFRAG_KSWAPD_OR_MADV_FLAG)|"
+      }
+    },
+    {
+      "id": "cachy-disable-watermark-boosting-by-default",
+      "title": "CACHY: Disable watermark boosting by default",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "9be4ce8cf1007b9a9214ec42810f4369900aa5ba"
+      },
+      "local_revision": "978ab2a0e3e1da944f38abccd7f26e1c01075d2a",
+      "check": {
+        "path": "mm/page_alloc.c",
+        "contains": "static int watermark_boost_factor __read_mostly;"
+      }
+    },
+    {
+      "id": "cachy-disable-proactive-compaction-by-default",
+      "title": "CACHY: Disable proactive compaction by default",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "fa42ca34b18850470122b899784bd04e853ea659"
+      },
+      "local_revision": "c90312c32b0df7b3b66ed686da5198e94ffc606d",
+      "check": {
+        "path": "mm/compaction.c",
+        "contains": "static unsigned int __read_mostly sysctl_compaction_proactiveness;"
+      }
+    },
+    {
+      "id": "drm-amd-move-amd-private-color-to-kconfig",
+      "title": "drm/amd: Move AMD_PRIVATE_COLOR to Kconfig",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "ddee829a383e519e7bbd743eb74cd818c0104c98"
+      },
+      "local_revision": "2c5529b7eca6ab70af45b330cef0977bbc15e08f",
+      "check": {
+        "path": "drivers/gpu/drm/amd/display/Kconfig",
+        "contains": "config AMD_PRIVATE_COLOR"
+      }
+    },
+    {
+      "id": "cachy-v4l2-core-add-v4l2loopback",
+      "title": "CACHY: v4l2-core: add v4l2loopback",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "11f6546383e0efa07eee207f7f231fc6d44105f8"
+      },
+      "local_revision": "5ff236dbd780188411c87c487ca0df093f4c273d",
+      "check": {
+        "path": "drivers/media/v4l2-core/Kconfig",
+        "contains": "config V4L2_LOOPBACK"
+      }
+    },
+    {
+      "id": "scsi-add-vhba-driver",
+      "title": "scsi: Add VHBA driver",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "46c846f78e4a6ef05b1d11d7f1b1d2486c2c0283"
+      },
+      "local_revision": "8676dd693a92c667f0eedf5f2b5f7b9b83911076",
+      "check": {
+        "path": "drivers/scsi/Kconfig",
+        "contains": "source \"drivers/scsi/vhba/Kconfig\""
+      }
+    },
+    {
+      "id": "kconfig-preempt-remove-config-expert-dependency-from-preempt-rt",
+      "title": "Kconfig.preempt: Remove CONFIG_EXPERT dependency from PREEMPT_RT",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "7247ad7e52181783ddf3d3dfc4e605bd6d52f0ff"
+      },
+      "local_revision": "0d618ada311398ca626f4679ce0e33d9ccba3cc3",
+      "check": {
+        "path": "kernel/Kconfig.preempt",
+        "contains": "depends on ARCH_SUPPORTS_RT && !COMPILE_TEST"
+      }
+    },
+    {
+      "id": "arch-x86-add-x86-64-isa-and-zen4-compiler-optimizations",
+      "title": "arch/x86: Add x86_64 ISA and Zen4 compiler optimizations",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "aec939173061b994400ee5060664dba6e429401c"
+      },
+      "local_revision": "7caf4d886cd5419187730fb2e118653b1219a456",
+      "check": {
+        "path": "arch/x86/Kconfig.cpu",
+        "contains": "prompt \"x86_64 Compiler Build Optimization\""
+      }
+    },
+    {
+      "id": "cachy-disable-split-lock-mitigation-by-default",
+      "title": "CACHY: Disable split lock mitigation by default",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "5f0ec15bc1bb691b4592c860c465946478641bf0"
+      },
+      "local_revision": "2ec809e4587f0af4b61cfc2e4fb279847c9f5260",
+      "check": {
+        "path": "arch/x86/kernel/cpu/bus_lock.c",
+        "contains": "static unsigned int sysctl_sld_mitigate = 0;"
+      }
+    },
+    {
+      "id": "linux7-1-rc1-adios-3-2-0",
+      "title": "linux7.1-rc1-ADIOS-3.2.0",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "23b3c76647f315acc6e468369800be6a48274d17"
+      },
+      "local_revision": "8973279d193c644766317ad135e043fb5a12086c",
+      "check": {
+        "path": "block/Kconfig.iosched",
+        "contains": "config MQ_IOSCHED_ADIOS"
+      }
+    },
+    {
+      "id": "cachy-use-bfq-for-sq-devices-and-mq-deadline-for-mq-devices",
+      "title": "CACHY: Use BFQ for SQ devices and mq-deadline for MQ devices",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "db9b9e9f1e9d8018825eb3ca350a0d35168bc4d4"
+      },
+      "local_revision": "9d273d5d09c14cf5f5902f17aa425675124b1941",
+      "check": {
+        "path": "block/elevator.c",
+        "contains": "if (is_sq)"
+      }
+    },
+    {
+      "id": "acpi-processor-disable-bus-master-check-for-amd",
+      "title": "ACPI: processor: Disable bus master check for AMD",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "2565573ce1437b3fcb565ab0f6e8810b88dac09c"
+      },
+      "local_revision": "297efd459454f50765ce4954480cd6b6884c3e6f",
+      "check": {
+        "path": "drivers/acpi/processor_idle.c",
+        "contains": "if (!bm_check_disable && boot_cpu_data.x86_vendor == X86_VENDOR_AMD) {"
+      }
+    },
+    {
+      "id": "cachy-mm-lru-gen-protect-the-working-set-of-the-last-100-jiffies",
+      "title": "CACHY: mm: lru-gen: Protect the working set of the last 100 jiffies",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "dd4e73997af306a82cf04aad6a293b4830962a35"
+      },
+      "local_revision": "4e6666496f6948cbc3d703cb93f92ef4cb5882c4",
+      "check": {
+        "path": "mm/vmscan.c",
+        "contains": "static unsigned long lru_gen_min_ttl __read_mostly = 100;"
+      }
+    },
+    {
+      "id": "kbuild-enable-llvm-machine-pipeliner",
+      "title": "Kbuild: Enable LLVM machine pipeliner",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "f78cb9df6a1e09f61a77b9cd4ec044654f498e43"
+      },
+      "local_revision": "63a5ecd5489597f693d540681c37d5dccd09a52a",
+      "check": {
+        "path": "Makefile",
+        "contains": "KBUILD_CFLAGS += $(call cc-option,-mllvm -enable-pipeliner)"
+      },
+      "conflict_resolution": "Makefile: auto-resolved via git rerere (preserved LLVM machine pipeliner KBUILD_CFLAGS)"
+    },
+    {
+      "id": "readdir-add-unlikely-hint-on-len-check",
+      "title": "readdir: add unlikely hint on len check",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "7e409cdf6a55cd027af52a4664fdb487b85791f8"
+      },
+      "local_revision": "96dd199424d37890fb53481688477a492d3cddeb",
+      "check": {
+        "path": "fs/readdir.c",
+        "contains": "if (unlikely(len <= 0 || len >= PATH_MAX))"
+      }
+    },
+    {
+      "id": "list-mark-some-functions-as-always-inline",
+      "title": "list: Mark some functions as __always_inline",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "9b14f87eeb9383428d24712f28657d0ee0823110"
+      },
+      "local_revision": "5bb1590f851e29f31e4a5494dd289f2ed384152f",
+      "check": {
+        "path": "include/linux/list.h",
+        "contains": "static __always_inline void list_add_tail(struct list_head *new, struct list_head *head)"
+      }
+    },
+    {
+      "id": "mm-swap-state-disable-swap-in-readahead",
+      "title": "mm/swap_state: Disable swap-in readahead",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "159a5f41d97669d47a78875f0be9190c282f2890"
+      },
+      "local_revision": "39f97e26b22403c28a69976784bcd33b7283ce71",
+      "check": {
+        "path": "mm/swap_state.c",
+        "contains": "page_cluster = 0;"
+      }
+    },
+    {
+      "id": "x86-implement-tsc-directsync-for-systems-without-ia32-tsc-adjust",
+      "title": "x86: implement tsc=directsync for systems without IA32_TSC_ADJUST",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "edc90c2571e7e819ced8c84373cd608ad2ece61c"
+      },
+      "local_revision": "f26f12377c6f597d6febb77636ccd6d3cfb3b59a",
+      "check": {
+        "path": "Documentation/admin-guide/kernel-parameters.txt",
+        "contains": "[x86] directsync: attempt to sync the tsc via direct"
+      }
+    },
+    {
+      "id": "x86-touch-clocksource-watchdog-after-syncing-tscs",
+      "title": "x86: touch clocksource watchdog after syncing TSCs",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "4df1dc887bc7630c92532d5a24f185d05a8f9225"
+      },
+      "local_revision": "7ca3417bb51d8e8adbfb414e847f3ce44ca7e31a",
+      "check": {
+        "path": "arch/x86/kernel/smpboot.c",
+        "contains": "clocksource_touch_watchdog();"
+      }
+    },
+    {
+      "id": "x86-save-restore-tsc-counter-value-during-sleep-wake",
+      "title": "x86: save/restore TSC counter value during sleep/wake",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "54eb814f3eae65cda4d8e1de5b18b36f23d98935"
+      },
+      "local_revision": "935ac0ed33ebf6cd1236a3699dd11f92ed0dadb3",
+      "check": {
+        "path": "arch/x86/kernel/acpi/sleep.c",
+        "contains": "&header->pmode_tsc_low,"
+      }
+    },
+    {
+      "id": "x86-only-restore-tsc-if-we-have-ia32-tsc-adjust-or-directsync-enabled",
+      "title": "x86: only restore TSC if we have IA32_TSC_ADJUST or directsync enabled",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "9f6d88ec938b20baf6bb788ff2873f34a09441f4"
+      },
+      "local_revision": "6c314ac8d3737591b8ee573c8f89b4f80717d63c",
+      "check": {
+        "path": "arch/x86/kernel/acpi/sleep.c",
+        "contains": "if ((boot_cpu_has(X86_FEATURE_TSC_ADJUST) ||"
+      }
+    },
+    {
+      "id": "x86-don-t-check-for-random-warps-if-using-direct-sync",
+      "title": "x86: don't check for random warps if using direct sync",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "5c827728d5bd3a757e9a239d2776e07ed62a6532"
+      },
+      "local_revision": "238d1efda1b11320f2d0ed0483360c6c32bfd243",
+      "check": {
+        "path": "arch/x86/kernel/tsc_sync.c",
+        "contains": "} else if (atomic_dec_and_test(&test_runs) || (random_warps && !tsc_allow_direct_sync)) {"
+      }
+    },
+    {
+      "id": "x86-revert-extra-time-added-to-check-for-tsc-wraps",
+      "title": "x86: revert extra time added to check for tsc wraps",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "4c81c5ce7ff77cb5ca4719f83e660468dc2e3edf"
+      },
+      "local_revision": "fedf36d6b94b17ceca92e20c16ac9fc6e020f4c2",
+      "check": {
+        "path": "arch/x86/kernel/tsc_sync.c",
+        "contains": "// SPDX-License-Identifier: GPL-2.0"
+      }
+    },
+    {
+      "id": "iosched-7-3-update-adios-to-3-3-0",
+      "title": "iosched-7.3: update ADIOS to 3.3.0",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "8d0daa3496b00b15b60430098b16cc9ce14db691"
+      },
+      "local_revision": "d151fd2201edecdf515dcd809a9010443af3a745",
+      "check": {
+        "path": "block/adios.c",
+        "contains": "data->shallow_depth = ad->async_depth;"
+      }
+    },
+    {
+      "id": "fixup-iosched-7-3-update-adios-to-3-3-0",
+      "title": "fixup! iosched-7.3: update ADIOS to 3.3.0",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "3e6cae544075c518853187b10506c47cbd769d81"
+      },
+      "local_revision": "15e40bbfdae60f3234fd94677f00bb657467f3d6",
+      "check": {
+        "path": "scripts/setlocalversion",
+        "contains": "#!/bin/sh"
+      }
+    },
+    {
+      "id": "rust-allow-btf-generation-with-rust-lto",
+      "title": "rust: Allow BTF generation with Rust + LTO",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "661bfa22e453b3c9dbb2af14bb1748d7f8ea46d7"
+      },
+      "local_revision": "46eafd313ce6b0cac051998a495cfccc26877890",
+      "check": {
+        "path": "init/Kconfig",
+        "contains": "# SPDX-License-Identifier: GPL-2.0-only"
+      },
+      "conflict_resolution": "init/Kconfig: removed depends on !DEBUG_INFO_BTF || !LTO (PAHOLE_HAS_LANG_EXCLUDE was removed in 7.5)"
+    },
+    {
+      "id": "nap-governor-0-6-6",
+      "title": "NAP Governor 0.6.6",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "490d9fceb0bf1ee0b6f81760631f3e6992957c67"
+      },
+      "local_revision": "db888b68aecf0e933bae1d26e5173d8a251a1643",
+      "check": {
+        "path": "drivers/cpuidle/Kconfig",
+        "contains": "config CPU_IDLE_GOV_NAP"
+      }
+    },
+    {
+      "id": "cpuidle-nap-update-the-governor-to-0-7-1",
+      "title": "cpuidle: nap: Update the governor to 0.7.1",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "8a3148b3700c6bcb4d752002afd8f426fc70f372"
+      },
+      "local_revision": "87732a2fa5221c193aee6196bca3cc8da6b24c4f",
+      "check": {
+        "path": "drivers/cpuidle/Kconfig",
+        "contains": "bool \"Nap governor\""
+      }
+    },
+    {
+      "id": "cpuidle-nap-make-the-governor-opt-in",
+      "title": "cpuidle: nap: Make the governor opt-in",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "dada14f6f5caa3919e38f53d88d80667b317a34e"
+      },
+      "local_revision": "f2edcbf1c42c400edbdc7156ed17be7412babbaf",
+      "check": {
+        "path": "drivers/cpuidle/governors/nap/nap.c",
+        "contains": "#define NAP_RATING\t18"
+      }
+    },
+    {
+      "id": "drm-amd-display-remove-phantom-streams-that-have-no-plane",
+      "title": "drm/amd/display: Remove phantom streams that have no plane",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "a347b3b19e8bace2f208e70e88ed4c432002c9c6"
+      },
+      "local_revision": "4b8e37721fa18e3129c143e9846df89793e95fdc",
+      "check": {
+        "path": "drivers/gpu/drm/amd/display/dc/core/dc_state.c",
+        "contains": "if (pipe->stream && dc_state_get_pipe_subvp_type(state, pipe) == SUBVP_PHANTOM) {"
+      }
+    },
+    {
+      "id": "nvme-pci-align-small-prp-lists-to-512-bytes-on-three-more-drives",
+      "title": "nvme-pci: align small PRP lists to 512 bytes on three more drives",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "f30064bdc15977e6b577d1bda7c7d89bf6754465"
+      },
+      "local_revision": "b27e7b7ae7695307a8f94ea407a9d07ee6d3ebf8",
+      "check": {
+        "path": "drivers/nvme/host/pci.c",
+        "contains": "{ PCI_VDEVICE(INTEL, 0xf1aa),\t/* Intel 670p */"
+      }
+    },
+    {
+      "id": "platform-x86-acer-wmi-fix-performance-profile-on-nitro-anv15-51",
+      "title": "platform/x86: acer-wmi: Fix performance profile on Nitro ANV15-51",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "e605a784ee9d59cce6c2608af088e3a998a30e28"
+      },
+      "local_revision": "ef3211f9ea86ad1cf2fe907ebbbca9a022a17e2f",
+      "check": {
+        "path": "drivers/platform/x86/acer-wmi.c",
+        "contains": "bool no_turbo_profile;"
+      }
+    },
+    {
+      "id": "pm-sleep-fix-deadlock-on-devices-added-after-dpm-prepare",
+      "title": "PM: sleep: Fix deadlock on devices added after dpm_prepare()",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "5aa5a599e51e7f6006aaa499bbabebb10fc86900"
+      },
+      "local_revision": "dd620293d0ef249527672ae023c5f2154a1e0b92",
+      "check": {
+        "path": "drivers/base/power/main.c",
+        "contains": "complete_all(&dev->power.completion);"
+      }
+    },
+    {
+      "id": "hid-logitech-hidpp-read-g920-force-feedback-config-before-hid-connect",
+      "title": "HID: logitech-hidpp: read G920 force feedback config before hid_connect()",
+      "owner": "kernel",
+      "status": "upstream",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "d0eb747788d70e2258f03536f989565aaadde079"
+      },
+      "reason": "Upstream 7.5 already fixes G920 FF IO-stopped in hidpp_input_configured()"
+    },
+    {
+      "id": "zram-fix-quadratic-writeback-bitmap-search",
+      "title": "zram: fix quadratic writeback bitmap search",
+      "owner": "kernel",
+      "status": "upstream",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "5e8e0159573c51cc2c627fc2e8a70ad401b05d13"
+      },
+      "reason": "Already present in upstream/master (empty cherry-pick)."
+    },
+    {
+      "id": "mm-memcontrol-avoid-potential-counter-leak-when-reparenting-local-stats",
+      "title": "mm/memcontrol: avoid potential counter leak when reparenting local stats",
+      "owner": "kernel",
+      "status": "upstream",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "7ed828d8f01b56424e64572d87defe1594a5ebb5"
+      },
+      "reason": "Already in upstream/master as 47469e32b7e2",
+      "upstream_revision": "47469e32b7e2"
+    },
+    {
+      "id": "mm-mglru-rename-the-generation-offset-in-lru-gen-folio-seq",
+      "title": "mm/mglru: rename the generation offset in lru_gen_folio_seq()",
+      "owner": "kernel",
+      "status": "upstream",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "6ca3a685a90461d4f23709d97d871ad6498b532c"
+      },
+      "reason": "Already in upstream/master as 28ea6839fca3",
+      "upstream_revision": "28ea6839fca3"
+    },
+    {
+      "id": "mm-mglru-make-generation-page-counters-atomic",
+      "title": "mm/mglru: make generation page counters atomic",
+      "owner": "kernel",
+      "status": "upstream",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "072f05fa9bef9de82a5d37b73d09f43ed43e4c2d"
+      },
+      "reason": "Already in upstream/master as 89f1c798647f",
+      "upstream_revision": "89f1c798647f"
+    },
+    {
+      "id": "mm-mglru-frequency-guided-workingset-promotion-mglru-fg",
+      "title": "mm/mglru: frequency guided workingset promotion (MGLRU-FG)",
+      "owner": "kernel",
+      "status": "upstream",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "98f68ecdd08998699b6d8f32041a315c6c7fd214"
+      },
+      "reason": "Already in upstream/master as cfd4c94362f0",
+      "upstream_revision": "cfd4c94362f0"
+    },
+    {
+      "id": "mm-mglru-move-add-del-lru-size-accounting-out-of-lru-gen-update-size",
+      "title": "mm/mglru: move add/del LRU size accounting out of lru_gen_update_size()",
+      "owner": "kernel",
+      "status": "upstream",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "22a7b196b16ac3f2abed8e69499113c227f6a832"
+      },
+      "reason": "Already in upstream/master as f81a83714372",
+      "upstream_revision": "f81a83714372"
+    },
+    {
+      "id": "mm-mglru-gup-mark-folios-referenced-via-a-fast-helper",
+      "title": "mm/mglru, gup: mark folios referenced via a fast helper",
+      "owner": "kernel",
+      "status": "upstream",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "066e0430e24461471266e27161a324479d551a48"
+      },
+      "reason": "Already in upstream/master as 7e0c8d3b9e22",
+      "upstream_revision": "7e0c8d3b9e22"
+    },
+    {
+      "id": "mm-mglru-folio-lru-refs-based-active-inactive-number-accounting",
+      "title": "mm/mglru: folio LRU refs based active/inactive number accounting",
+      "owner": "kernel",
+      "status": "upstream",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "780f3f72488541eef7761d3832ad3ca7e15fe38e"
+      },
+      "reason": "Already in upstream/master as 8e32b095b3a2",
+      "upstream_revision": "8e32b095b3a2"
+    },
+    {
+      "id": "mm-mglru-make-folio-inc-lru-refs-lruvec-lockless",
+      "title": "mm/mglru: make folio_inc_lru_refs lruvec lockless",
+      "owner": "kernel",
+      "status": "upstream",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "09e7e1f2052548a2cb338885b17a5e70757b5b8c"
+      },
+      "reason": "Already in upstream/master as 01d3dc4f6473",
+      "upstream_revision": "01d3dc4f6473"
+    },
+    {
+      "id": "mm-memcg-always-move-nr-pages-on-reparenting-for-all-zones",
+      "title": "mm: memcg: always move nr_pages on reparenting for all zones",
+      "owner": "kernel",
+      "status": "upstream",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "177900d2eb549da95434490ad682e66b580aaff0"
+      },
+      "reason": "Already in upstream/master as 87996cc6fe54",
+      "upstream_revision": "87996cc6fe54"
+    },
+    {
+      "id": "mm-mglru-pass-a-seq-range-to-lru-gen-add-folio",
+      "title": "mm/mglru: pass a seq range to lru_gen_add_folio()",
+      "owner": "kernel",
+      "status": "upstream",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "700e460c46c0ea0550d8413165ec561259d93030"
+      },
+      "reason": "Already in upstream/master as 85593d08d419",
+      "upstream_revision": "85593d08d419"
+    },
+    {
+      "id": "mm-mglru-deactivate-anon-folios-into-the-oldest-generation",
+      "title": "mm/mglru: deactivate anon folios into the oldest generation",
+      "owner": "kernel",
+      "status": "upstream",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "b4cab1674154ed46b84dfbdae080a8c18f85a6fd"
+      },
+      "reason": "Already in upstream/master as d7d51e6c8c34",
+      "upstream_revision": "d7d51e6c8c34"
+    },
+    {
+      "id": "drm-amd-display-reject-invalid-per-mode-freesync-timing",
+      "title": "drm/amd/display: reject invalid per-mode FreeSync timing",
+      "owner": "kernel",
+      "status": "upstream",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "bc4276e1f6c602a2ec83b1eb515db713640e7e25"
+      },
+      "reason": "Already in upstream/master as d19964f7f912",
+      "upstream_revision": "d19964f7f912"
+    },
+    {
+      "id": "cachyos-7-4-0-5-upstream-patch-id-matches",
+      "title": "CachyOS 7.4.0-5 commits already upstream by patch-id (56 commits)",
+      "owner": "kernel",
+      "status": "upstream",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "a91cac057a7b6593b1bc9766df1c0e5426d2819a"
+      },
+      "reason": "Marked '-' by git cherry upstream/master cachyos-7.4.0-5 87b69755cfd30f028f8f8822a7f1ea88036f7d88 (56 commits)."
+    },
+    {
+      "id": "cachyos-7-4-t2",
+      "title": "CachyOS 7.4/t2 Apple T2 branch (49 commits)",
+      "owner": "kernel",
+      "status": "excluded",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "0d8c06e806f9eedf56ef9a56ff0d03adb6e467e6"
+      },
+      "reason": "Excluded: Apple T2 hardware support not applicable to target AMD platform."
+    },
+    {
+      "id": "cachyos-7-4-snd-codecs",
+      "title": "CachyOS 7.4/snd-codecs Samsung Galaxy Book audio branch (8 commits)",
+      "owner": "kernel",
+      "status": "excluded",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "620ad87d81ec98d648e16f785e3c788ef173b362"
+      },
+      "reason": "Excluded: Samsung Galaxy Book audio codecs not applicable to target AMD platform."
+    },
+    {
+      "id": "cachyos-7-4-0-5-non-amd-intel-hardware",
+      "title": "Non-AMD / Intel-only hardware commits (8 commits)",
+      "owner": "kernel",
+      "status": "excluded",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "a91cac057a7b6593b1bc9766df1c0e5426d2819a"
+      },
+      "reason": "Excluded Intel/non-AMD commits: 3788f370d68d (intel-pstate), 0ab920f17143 (Intel remapped NVMe), 8f2420566682 & 6565c3935aeb (drm/i915/rc6), 235ada63c173 (iwlwifi), 24a2744431c5 & bf7257b9d4a8 (Intel btusb), b78933fd2bb9 (Dell XPS 13 Intel SOF quirk)."
+    },
+    {
+      "id": "cachyos-7-4-0-5-tag-release-tooling",
+      "title": "CachyOS tag-release packaging script commits (7 commits)",
+      "owner": "kernel",
+      "status": "excluded",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "a91cac057a7b6593b1bc9766df1c0e5426d2819a"
+      },
+      "reason": "Excluded CachyOS repo/packaging tooling: a13d35c81177, 3baedad95ae5, 4c791fcc132d, ba48de024b72, 36000723ec1b, be38fdd82361, 60e287f10b77."
+    },
+    {
+      "id": "cachyos-7-4-0-5-net-zero-pairs",
+      "title": "CachyOS net-zero add+revert pairs (5 pairs / 10 commits)",
+      "owner": "kernel",
+      "status": "excluded",
+      "source": {
+        "repository": "https://github.com/CachyOS/linux",
+        "revision": "a91cac057a7b6593b1bc9766df1c0e5426d2819a"
+      },
+      "reason": "Excluded net-zero pairs: de6d7dc0d3a3+9117e57f3cdc (resolve_btfids PKGBUILD), b1dd25eebd2a+ca64b534ef23 (GCC SMS), 32d0e962f78e+d4121be93639 (sched/core gcov hints), 2e5944efab16+aad60a67df26 (smu 11.0.x), 2b611113eba5+dd003d18511b (locking/rwsem)."
+    },
+    {
+      "id": "kbuild-autofdo-probe-function-splitting-all-for-rust-llvm24",
+      "title": "kbuild: AutoFDO: probe -function-splitting=all for Rust flags on LLVM 24",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "local:linux-genarch",
+        "revision": "55ee2831893d08a6aafc07f55796b6244df736f4",
+        "path": "scripts/Makefile.autofdo"
+      },
+      "local_revision": "191e07a3b17a21b29485ca309a0d79b70986b667",
+      "check": {
+        "path": "scripts/Makefile.autofdo",
+        "contains": "$(call rustc-option,-Cllvm-args=-function-splitting=all,-Cllvm-args=-split-machine-functions)"
+      },
+      "adaptations": "Upstream already includes -Cprofile-sample-use for rustc >= 1.100; applied only the LLVM 24 rustc-option probe."
+    },
+    {
+      "id": "kbuild-autofdo-propeller-wire-link-time-profile-flags-for-full-lto",
+      "title": "kbuild: AutoFDO/Propeller: wire link-time profile flags for Full LTO",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "local:linux-genarch",
+        "revision": "dbcb4111efa2d76e5df0818140207ae367b08c76",
+        "path": "scripts/Makefile.autofdo"
+      },
+      "local_revision": "656d5f4e856de90674d662f565f62025a6bfa7db",
+      "check": {
+        "path": "scripts/Makefile.propeller",
+        "contains": "ifdef CONFIG_LTO_CLANG"
+      }
+    },
+    {
+      "id": "objtool-ignore-dangling-jump-table-entries-in-split-cold-sections",
+      "title": "objtool: ignore dangling jump table entries in split cold sections",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "local:linux-genarch",
+        "revision": "365d3e25312bd91a9bbcb41d3c1baefc6d2ef211",
+        "path": "tools/objtool/check.c"
+      },
+      "local_revision": "6006af738fa8088fa4a80dd42b948fe6742bd385",
+      "check": {
+        "path": "tools/objtool/check.c",
+        "contains": "if (pfunc->cfunc && reloc->sym->sec == pfunc->cfunc->sec &&"
+      }
+    },
+    {
+      "id": "bore-7-0-6",
+      "title": "sched/bore: apply BORE 7.0.6 (linux7.4-rc7-bore-7.0.6)",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/firelzrd/bore-scheduler",
+        "revision": "09d41733c49af7eaa1709e4cff32166b8097af29",
+        "path": "patches/stable/0001-linux7.4-rc7-bore-7.0.6.patch",
+        "blob": "7b096adc1c6f35dff12e4e6b86c5aadea43027be"
+      },
+      "local_revision": "6e9da56d922b84769f5cc42fe6d114fe54e52bf3",
+      "check": {
+        "path": "kernel/sched/bore.c",
+        "contains": "sched_bore_key"
+      },
+      "adaptations": "kernel/sched/fair.c: kept CONFIG_CACHY 400us sysctl_sched_base_slice default in #elif defined(CONFIG_CACHY) under #ifdef CONFIG_SCHED_BORE."
+    },
+    {
+      "id": "poc-selector-v3-0-2",
+      "title": "sched/poc: apply POC selector v3.0.2 (7.4-rc7-poc-selector-v3.0.2)",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/firelzrd/poc-selector",
+        "revision": "b7f68158f3750228351d2ed7b4d21d84b229fc7a",
+        "path": "patches/stable/0001-7.4-rc7-poc-selector-v3.0.2.patch",
+        "blob": "5546f4c5fc28ca01796e911511022bfa22e121f5"
+      },
+      "local_revision": "de69fd020e778940f968217f1d83a53722f21d1c",
+      "check": {
+        "path": "kernel/sched/poc_selector.c",
+        "contains": "select_idle_smt_cpu(p, (cpu))"
+      },
+      "adaptations": "kernel/sched/idle.c: placed set_cpu_idle_state_poc(cpu, 1) after __current_set_polling() (upstream 7.5 moved tick_nohz_idle_enter() out of do_idle()). kernel/sched/poc_selector.c: carried forward asymmetric SMT fallback (select_idle_smt_cpu()) in POC_RETURN and LV1P path from master."
+    },
+    {
+      "id": "sched-ext-add-direct-dsq-index",
+      "title": "sched_ext: add direct DSQ index",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/RitzDaCat/experimental-patches",
+        "revision": "ebb612cb1264f1ad859575573adfcae38d61cc1c",
+        "path": "kernel/sched-ext-tj/for-next/0003-sched_ext-add-direct-DSQ-index.patch",
+        "blob": "709ffc3d6c2cb4029141b48a496e758baf8155e4"
+      },
+      "local_revision": "d231bdeadcb853190b0f44620b0344d14143fceb",
+      "check": {
+        "path": "kernel/sched/ext/ext.c",
+        "contains": "return rcu_dereference_all(direct[idx]);"
+      },
+      "adaptations": "kernel/sched/ext/ext.c: changed rcu_dereference(direct[idx]) to rcu_dereference_all(direct[idx]) in find_user_dsq() (from master 030a5036a4ad) to match hash path RCU reader flavors."
+    },
+    {
+      "id": "futex-cache-affinity",
+      "title": "sched/futex: prefer the waker's LLC when waking a futex waiter",
+      "owner": "kernel",
+      "status": "carried",
+      "source": {
+        "repository": "https://github.com/Genarch-project/linux-genarch",
+        "revision": "d3174f9cb969fd3ee43871061f661cc47ce03651"
+      },
+      "local_revision": "6bd822bef32ef213d519b8d9c80b94ca7d1bde67",
+      "check": {
+        "path": "init/Kconfig",
+        "contains": "config SCHED_FUTEX_AFFINE"
+      }
+    }
+  ]
+}
