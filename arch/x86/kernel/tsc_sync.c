@@ -435,10 +435,10 @@ static inline cycles_t write_tsc_adjustment(s64 adjustment)
 {
 	cycles_t adjval, nextval;
 
-	rdmsrq(MSR_IA32_TSC, adjval);
+	adjval = rdmsrq(MSR_IA32_TSC);
 	adjval += adjustment;
 	wrmsrq(MSR_IA32_TSC, adjval);
-	rdmsrq(MSR_IA32_TSC, nextval);
+	nextval = rdmsrq(MSR_IA32_TSC);
 
 	/*
 	 * Estimated clock cycle overhead for wrmsr + rdmsr
